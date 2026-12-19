@@ -12,7 +12,8 @@
   },
   "cam": {
     "overlap": 0.8,
-    "offset": 0.02
+    "offset": 0.02,
+    "panel_gap": 2.0
   },
   "job": {
     "laser_power": 180,
