@@ -7,18 +7,16 @@ The process is simple in steps:
 1. Create PCB manufacture files (`.gcode`, `.drl`) in any PCB software (KiCad for example)
 2. Convert `.gcode` and `.drl` to GCode files using [flatcum](https://github.com/b4ck5p4c3/flatcum) like this:
 ```shell
-uvx git+https://github.com/b4ck5p4c3/flatcum [args...]
+uvx git+https://github.com/b4ck5p4c3/flatcum convert-kicad -o your-project.gcode configs/tenlog.json --debug your-project.png output-path
 ```
 4. Apply your GCode to CNC and raw PCB material
 5. Etch PCB
 6. Remove paint using any solvent (we use IPA and COSMO CL-300.130 for this)
 7. Use your PCB!
 
-For using with our Tenlog PCB CNC, use config `configs/tenlog.json`
+For using with our Tenlog PCB CNC, use config `configs/tenlog.json`.
 
----
-
-### Old legacy way
+## Old legacy way
 
 It uses FlatCAM for generating pre-GCode and Klipper for CNC control
 
@@ -32,7 +30,7 @@ The process is simple in steps:
 6. Remove paint using any solvent (we use IPA and COSMO CL-300.130 for this)
 7. Use your PCB!
 
-## FlatCAM
+### FlatCAM
 
 For generating pre-GCode files, you need:
 
@@ -40,7 +38,7 @@ For generating pre-GCode files, you need:
 - Add [flatcam/bksp_drill.py](./flatcam/bksp_drill.py) and [flatcam/bksp_engrave.py](./flatcam/bksp_engrave.py) to `lib/preprocessors` directory in your FlatCAM installation
 - Use them to create drill and engraving pre-GCode files
 
-## Converting to GCode
+### Converting to GCode
 
 Use [convert.py](./convert.py) to convert resuling files to GCode
 
